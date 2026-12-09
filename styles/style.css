@@ -1,5 +1,269 @@
-/* Основные стили проекта. Это стили для темы, которую вы верстаете первой. */
-
+/* =========================================
+   БАЗОВЫЕ СТИЛИ И ТЕМА
+   ========================================= */
 .page {
-  /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+  background-image: var(--bg-image);
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-family);
+  font-size: 18px;
+  margin: 0 auto;
+  max-inline-size: 1440px;
+  min-inline-size: 375px;
+  min-height: 100vh;
+}
+
+.title-decor {
+  background-color: var(--title-decor-bg);
+  color: var(--title-decor-text);
+  padding: 2px 6px;
+  display: inline-block;
+}
+
+/* =========================================
+   ШАПКА
+   ========================================= */
+.header {
+  height: 100vh;
+  min-height: 668px;
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr min-content 1fr;
+  padding: 20px;
+}
+
+.header__title {
+  font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+  color: var(--title-color);
+  text-shadow: 4px 4px 0 var(--accent-color);
+  align-self: center;
+  justify-self: start;
+  line-height: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+/* Кнопки тем */
+.header__theme-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.header__theme-menu-button {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-color);
+  cursor: pointer;
+  padding: 4px 12px;
+  font-size: 18px;
+  font-family: inherit;
+}
+
+.header__theme-menu-button:hover {
+  border: 1px solid var(--text-color);
+}
+
+.header__theme-menu-button_active {
+  border: 1px solid var(--text-color);
+  pointer-events: none;
+}
+
+/* Элемент REC */
+.rec {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  color: var(--accent-color);
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 10;
+}
+
+.rec::after {
+  content: '';
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--accent-color);
+  box-shadow: 0 0 8px var(--accent-color);
+}
+
+/* =========================================
+   ОСНОВНОЙ КОНТЕНТ
+   ========================================= */
+.main {
+  padding: 60px 20px;
+}
+
+.section {
+  margin-bottom: 40px;
+}
+
+.section__title {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.section__cards {
+  display: grid;
+  gap: 20px;
+}
+
+.card {
+  padding: 20px;
+  background: rgba(0, 0, 40, 0.6);
+}
+
+.card__title {
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.card__text {
+  color: var(--text-color);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* =========================================
+   ГАЛЕРЕЯ
+   ========================================= */
+.gallery {
+  margin-bottom: 40px;
+}
+
+.gallery__title {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.gallery__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+}
+
+.gallery__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* =========================================
+   ФУТЕР
+   ========================================= */
+.footer {
+  height: 100vh;
+  min-height: 668px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.footer__title {
+  font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+  color: var(--title-color);
+  text-shadow: 4px 4px 0 var(--accent-color);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+
+/* =========================================
+   УГОЛКИ
+   ========================================= */
+.decorated-zone {
+  position: relative;
+}
+
+.decorated-zone::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 25px;
+  height: 25px;
+  border-top: 1px solid var(--text-color);
+  border-right: 1px solid var(--text-color);
+}
+
+.decorated-zone::after {
+  content: '';
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  width: 25px;
+  height: 25px;
+  border-bottom: 1px solid var(--text-color);
+  border-left: 1px solid var(--text-color);
+}
+
+/* =========================================
+   АДАПТИВНОСТЬ
+   ========================================= */
+@media (width >=768px) {
+
+  .header__title,
+  .footer__title {
+    font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+  }
+
+  .header__theme-menu-list {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+
+  .main {
+    padding: 60px 40px;
+  }
+
+  .section__cards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .gallery__list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery__item:nth-child(1) {
+    grid-column: span 2;
+  }
+}
+
+@media (width >=1024px) {
+  .header__theme-menu {
+    justify-self: start;
+  }
+
+  .section__cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .gallery__list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .gallery__item:nth-child(1) {
+    grid-column: span 1;
+    grid-row: span 2;
+  }
+
+  .gallery__item:nth-child(2) {
+    grid-column: span 2;
+  }
 }
